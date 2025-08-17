@@ -5,6 +5,7 @@ from selenium import webdriver # Selenium本体　Chromeを自動操作するメ
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import Select
+from bs4 import BeautifulSoup as bs
 from time import sleep
 
 # Chromeを使うよ、っていう宣言
@@ -14,8 +15,8 @@ driver = webdriver.Chrome()
 driver.get("https://altx.co.jp/portal/")
 
 # 書き換えてください
-user_id = "あなたのAltXポータルID"
-user_pw = "あなたのAltXポータルPW"
+user_id = "2204003"
+user_pw = "p7X9RNgy"
 
 # HTMLに書かれている属性（ID/クラス）やName属性とかで、
 # 対象の要素を選択する
@@ -34,12 +35,19 @@ driver.find_element(By.XPATH,"//input[@value='ログイン']").click()
 
 # 処理のおもたさによって、↓のsleep命令を書いておく
 # AltXポータル程度の重さなら大丈夫そう
-#sleep(3)
+sleep(3)
 
 btn = driver.find_element(By.LINK_TEXT,"フィロソフィ等")
 btn.click()
 
-#sleep(3)
+sleep(3)
+
+source_code = driver.page_source
+soup = bs(source_code,"html.parser")
+
+h2_list = soup.find_all("h2")
+for h2 in h2_list:
+    print(h2.text.strip())
 
 # コンソール(VSCode)とかの画面でEnter押すまで待機
 # 別にEnterじゃなくてもいい、何らかの入力待機
